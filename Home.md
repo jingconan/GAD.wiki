@@ -18,8 +18,8 @@ https://github.com/andersbll/cudarray/issues/25
 
 you can create a symlink like (from within /usr/local/include):
 
-cd /usr/local/include
-ln -s /usr/local/lib/python2.7/site-packages/numpy/core/include/numpy numpy
+    cd /usr/local/include
+    ln -s /usr/local/lib/python2.7/site-packages/numpy/core/include/numpy numpy
 
 
 
