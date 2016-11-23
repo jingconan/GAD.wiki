@@ -29,7 +29,7 @@ There are two versions of configuration.
 # Version 0
 If not explicitly specified, configuration file is version 0
 
-This version was designed only two types of features
+This version was designed to handle only two types of features
 1. Numerical Values.
 2. IP Address. It can only handle IPs in one column and the column name must be 'src_ip'.  When loading data, it will delete the 'src_ip' column and instead two columns 'cluster' and 'dist_to_center' instead.
 
