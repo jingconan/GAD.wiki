@@ -65,7 +65,8 @@ feature_name is the name of the feature, i.e., the column name in the data. feat
 Please see definition of FEATURE_PROCESSOR_MAP for complete list of valid feature types
 https://github.com/hbhzwj/GAD/blob/master/gad/Detector/DataHandler.py#L150
 
-* For numerical value, you need to specify 'quantized_number' and 'range'
+#### numerical
+For numerical value, you need to specify 'quantized_number' and 'range'
 
 ```
        {
@@ -76,7 +77,8 @@ https://github.com/hbhzwj/GAD/blob/master/gad/Detector/DataHandler.py#L150
        }
 ```
 
-* For categorical feature, you need to specify a dictionary 'symbol_index' that maps each categorical value to numerical value. The dictionary should also hold a key 'DEFAULT' for unknown categorical value. For example:
+#### categorical
+For categorical feature, you need to specify a dictionary 'symbol_index' that maps each categorical value to numerical value. The dictionary should also hold a key 'DEFAULT' for unknown categorical value. For example:
 
 ```
         {
@@ -90,7 +92,8 @@ https://github.com/hbhzwj/GAD/blob/master/gad/Detector/DataHandler.py#L150
         },
 ```
 
-* ipv4_address is a special type of categorical feature in which the program can generate symbol_index automatically using clustering algorithm.  You can optionally add 'ip_columns' that specifies the columns for IPs, or you can just don't set ip_columns. If you set ip_columns in the option (like the example below), it will search IP address for columns specified by ip_columns. Otherwise, it will search for values with x.x.x.x format in column specified by 'feature_name' usethem for clustering (see this [code](https://github.com/hbhzwj/GAD/blob/29fffcbd3693d6f7095cc1148658d9a70ca22f53/gad/Detector/DataHandler.py#L85)).
+#### ipv4_address
+ipv4_address is a special type of categorical feature in which the program can generate symbol_index automatically using clustering algorithm.  You can optionally add 'ip_columns' that specifies the columns for IPs, or you can just don't set ip_columns. If you set ip_columns in the option (like the example below), it will search IP address for columns specified by ip_columns. Otherwise, it will search for values with x.x.x.x format in column specified by 'feature_name' usethem for clustering (see this [code](https://github.com/hbhzwj/GAD/blob/29fffcbd3693d6f7095cc1148658d9a70ca22f53/gad/Detector/DataHandler.py#L85)).
 
 After the clustering, it will creating a mapping from IP address to cluster ID.
 
