@@ -35,7 +35,7 @@ This version was designed to handle only two types of features
 
 Example: https://github.com/hbhzwj/GAD/blob/master/example-configs/detect-config.py
 
-DETECTOR_DESC.fea_option is a dictionary that specifies the quantization schema.
+DETECTOR_DESC a dictionary for detection configuration. In particular, DETECTOR_DESC.fea_option is a dictionary that specifies the quantization schema.
 
 Since version 0 was designed only for a specific usage, we encourage you to use version 1 if possible.
 
