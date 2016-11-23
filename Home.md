@@ -22,7 +22,7 @@ you can create a symlink like (from within /usr/local/include):
     ln -s /usr/local/lib/python2.7/site-packages/numpy/core/include/numpy numpy
 
 
-## About Configuration
+## About Configuration File
 
 There are two versions of configuration. 
 
