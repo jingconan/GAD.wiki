@@ -40,7 +40,7 @@ DETECTOR_DESC a dictionary for detection configuration. In particular, DETECTOR_
 Since version 0 was designed only for a specific usage, we encourage you to use version 1 if possible.
 
 # Version 1
-Version 1 is introduced to support more complex features. You can add the following line
+Version 1 is introduced to support more complex features, e.g., categorical, numerical, ipv4_address, port. You can add the following line
 ```
 VERSION = 1
 ```
@@ -50,9 +50,46 @@ Here is example of version 1 config:
 https://github.com/hbhzwj/GAD/blob/master/example-configs/detect-config-botnet.py
 
 
- categorical, numerical, ipv4_address, port
+The main change of version 1 v.s. version 0 is DETECTOR_DESC.fea_option
+In v1, fea_option is a list of dictionary. Each dictionary specifies one feature and looks like this:
+
+```
+        {
+            'feature_name': 'Proto',
+            'feature_type': 'categorical',
+            ....
+        },
+```
+feature_name is the name of the feature, i.e., the column name in the data. feature_type is the type of the feature.
+Please see definition of FEATURE_PROCESSOR_MAP for complete list of valid feature types
+https://github.com/hbhzwj/GAD/blob/master/gad/Detector/DataHandler.py#L150
+
+For numerical value, you need to specify 'quantized_number' and 'range'
+       {
+            'feature_name': 'SrcBytes',
+            'feature_type': 'numerical',
+            'quantized_number': 50,
+            'range': [0, 251771542],
+       }
+
+For ipv4_address, you need to generate a 
+
+For categorical feature, you need to specify a dictionary 'symbol_index' that maps each categorical value to numerical value. The dictionary should also hold a key 'DEFAULT' for unknown categorical value. For example:
+
+```
+        {
+            'feature_name': 'Proto',
+            'feature_type': 'categorical',
+            'symbol_index': {
+                'tcp': 1,
+                'udp': 2,
+                'DEFAULT': 0
+            },
+        },
+```
 
 
+ 
 
 
 
